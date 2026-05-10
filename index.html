@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Feliz Dia das Maes 💖</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      min-height:100%;
+      overflow-x:hidden;
+      overflow-y:auto;
+    }
+
+    body{
+      min-height:100vh;
+
+      background:
+      radial-gradient(circle at top,#ffb7d5,#fff0f6 70%);
+
+      font-family:Arial, sans-serif;
+      color:#5a2341;
+
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+
+      overflow-x:hidden;
+      overflow-y:auto;
+
+      padding:40px 20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:900px;
+      text-align:center;
+      z-index:2;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.75);
+
+      border:
+      1px solid rgba(255,255,255,0.7);
+
+      backdrop-filter:blur(12px);
+
+      border-radius:28px;
+
+      padding:30px;
+
+      box-shadow:
+      0 15px 40px rgba(255,105,180,0.15);
+    }
+
+    h1{
+      font-size:36px;
+      margin-bottom:15px;
+    }
+
+    p{
+      font-size:18px;
+      line-height:1.7;
+    }
+
+    button{
+      margin-top:25px;
+
+      border:none;
+      outline:none;
+
+      padding:15px 30px;
+
+      border-radius:999px;
+
+      background:
+      linear-gradient(135deg,#ff69b4,#ff9ecf);
+
+      color:white;
+
+      font-size:17px;
+      font-weight:bold;
+
+      cursor:pointer;
+
+      transition:0.25s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    #puzzle{
+      width:min(90vw,420px);
+      height:min(90vw,420px);
+
+      margin:25px auto;
+
+      display:grid;
+
+      grid-template-columns:repeat(3,1fr);
+      grid-template-rows:repeat(3,1fr);
+
+      gap:4px;
+
+      background:rgba(255,255,255,0.4);
+
+      padding:4px;
+
+      border-radius:18px;
+    }
+
+    .piece{
+      border-radius:12px;
+
+      background-image:url("./foto.png");
+      background-size:300% 300%;
+
+      cursor:grab;
+
+      border:
+      1px solid rgba(255,255,255,0.5);
+
+      transition:0.2s;
+    }
+
+    .piece:active{
+      cursor:grabbing;
+      transform:scale(0.96);
+    }
+
+    .piece.correct{
+      box-shadow:
+      inset 0 0 0 3px #ff69b4;
+    }
+
+    .love-text{
+      white-space:pre-line;
+
+      max-width:720px;
+
+      margin:auto;
+      margin-top:20px;
+
+      font-size:19px;
+    }
+
+    .heart{
+      font-size:65px;
+
+      margin-bottom:15px;
+
+      animation:pulse 1.3s infinite;
+    }
+
+    @keyframes pulse{
+
+      0%{
+        transform:scale(1);
+      }
+
+      50%{
+        transform:scale(1.12);
+      }
+
+      100%{
+        transform:scale(1);
+      }
+
+    }
+
+    canvas{
+      position:fixed;
+
+      top:0;
+      left:0;
+
+      width:100%;
+      height:100%;
+
+      pointer-events:none;
+
+      z-index:1;
+    }
+
+    @media(max-width:600px){
+
+      h1{
+        font-size:28px;
+      }
+
+      p{
+        font-size:16px;
+      }
+
+      .love-text{
+        font-size:16px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="container">
+
+    <!-- INICIO -->
+
+    <div id="startScreen" class="card">
+
+      <h1>Feliz Dia das Maes 💖</h1>
+
+      <p>
+        Preparei uma pequena surpresa com muito carinho pra voces.
+      </p>
+
+      <button onclick="startGame()">
+        Comecar
+      </button>
+
+    </div>
+
+    <!-- PUZZLE -->
+
+    <div id="puzzleScreen" class="card hidden">
+
+      <h1>Monte essa lembranca ✨</h1>
+
+      <p>
+        Complete o quebra cabeca ate formar a imagem.
+      </p>
+
+      <div id="puzzle"></div>
+
+    </div>
+
+    <!-- FINAL -->
+
+    <div id="finalScreen" class="card hidden">
+
+      <div class="heart">💐</div>
+
+      <h1>Feliz Dia das Maes 💖</h1>
+
+      <p class="love-text">
+Para as minhas duas maes de coracao...
+
+Nem todo laço nasce do sangue.
+Alguns nascem da historia, do carinho, da convivencia e desse mundinho que a gente criou juntas no roleplay.
+
+Vocês duas se tornaram presencas especiais de um jeito leve, divertido e cheio de significado. Entre cenas, conversas, cuidados, broncas, risadas e momentos inesperados, acabaram ocupando um lugar muito bonito nessa historia.
+
+Obrigada por cada momento, por cada cuidado dentro e fora do RP, por cada detalhe que fez essa conexao parecer real mesmo nascendo dentro de um jogo.
+
+Ter duas maes assim, mesmo no roleplay, e uma daquelas coisas que deixam tudo mais especial.
+
+Que esse Dia das Maes seja um lembrete do quanto voces sao queridas, importantes e inesqueciveis pra mim.
+
+Feliz Dia das Maes para as melhores maes de RP que eu poderia ter. 💖
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- MUSICA -->
+
+  <audio id="music" loop preload="auto">
+    <source src="./musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+
+    const puzzle = document.getElementById("puzzle");
+
+    const startScreen =
+    document.getElementById("startScreen");
+
+    const puzzleScreen =
+    document.getElementById("puzzleScreen");
+
+    const finalScreen =
+    document.getElementById("finalScreen");
+
+    const music =
+    document.getElementById("music");
+
+    const size = 3;
+
+    let pieces = [];
+
+    let draggedPiece = null;
+
+    let touchedPiece = null;
+
+    // INICIO
+
+    function startGame(){
+
+      music.volume = 0.15;
+
+      music.play()
+      .then(() => {
+
+        console.log("Musica tocando");
+
+      })
+      .catch((error) => {
+
+        console.log("Erro:", error);
+
+      });
+
+      startScreen.classList.add("hidden");
+
+      puzzleScreen.classList.remove("hidden");
+
+      createPuzzle();
+
+    }
+
+    // CRIA O PUZZLE
+
+    function createPuzzle(){
+
+      puzzle.innerHTML = "";
+
+      pieces = [];
+
+      for(let row = 0; row < size; row++){
+
+        for(let col = 0; col < size; col++){
+
+          const index =
+          row * size + col;
+
+          const piece =
+          document.createElement("div");
+
+          piece.className = "piece";
+
+          piece.draggable = true;
+
+          piece.dataset.correct = index;
+
+          piece.style.backgroundPosition =
+          `${col * 50}% ${row * 50}%`;
+
+          piece.addEventListener(
+            "dragstart",
+            dragStart
+          );
+
+          piece.addEventListener(
+            "dragover",
+            dragOver
+          );
+
+          piece.addEventListener(
+            "drop",
+            dropPiece
+          );
+
+          piece.addEventListener(
+            "touchstart",
+            touchStart,
+            { passive:true }
+          );
+
+          piece.addEventListener(
+            "touchend",
+            touchEnd
+          );
+
+          pieces.push(piece);
+
+        }
+
+      }
+
+      shufflePieces();
+
+      pieces.forEach(piece => {
+
+        puzzle.appendChild(piece);
+
+      });
+
+      checkWin();
+
+    }
+
+    // EMBARALHAR
+
+    function shufflePieces(){
+
+      for(let i = pieces.length - 1; i > 0; i--){
+
+        const j =
+        Math.floor(Math.random() * (i + 1));
+
+        [pieces[i], pieces[j]] =
+        [pieces[j], pieces[i]];
+
+      }
+
+    }
+
+    // DRAG
+
+    function dragStart(e){
+
+      draggedPiece = e.target;
+
+    }
+
+    function dragOver(e){
+
+      e.preventDefault();
+
+    }
+
+    function dropPiece(e){
+
+      e.preventDefault();
+
+      const targetPiece =
+      e.target;
+
+      if(
+        !draggedPiece ||
+        draggedPiece === targetPiece
+      ) return;
+
+      swapPieces(
+        draggedPiece,
+        targetPiece
+      );
+
+      checkWin();
+
+    }
+
+    // TOUCH
+
+    function touchStart(e){
+
+      touchedPiece = e.target;
+
+    }
+
+    function touchEnd(e){
+
+      const touch =
+      e.changedTouches[0];
+
+      const target =
+      document.elementFromPoint(
+        touch.clientX,
+        touch.clientY
+      );
+
+      if(
+        target &&
+        target.classList.contains("piece") &&
+        touchedPiece !== target
+      ){
+
+        swapPieces(
+          touchedPiece,
+          target
+        );
+
+        checkWin();
+
+      }
+
+    }
+
+    // TROCAR
+
+    function swapPieces(pieceA, pieceB){
+
+      const indexA =
+      pieces.indexOf(pieceA);
+
+      const indexB =
+      pieces.indexOf(pieceB);
+
+      [pieces[indexA], pieces[indexB]] =
+      [pieces[indexB], pieces[indexA]];
+
+      puzzle.innerHTML = "";
+
+      pieces.forEach(piece => {
+
+        puzzle.appendChild(piece);
+
+      });
+
+    }
+
+    // VITORIA
+
+    function checkWin(){
+
+      let won = true;
+
+      pieces.forEach((piece,index) => {
+
+        if(
+          Number(piece.dataset.correct)
+          === index
+        ){
+
+          piece.classList.add("correct");
+
+        }else{
+
+          piece.classList.remove("correct");
+
+          won = false;
+
+        }
+
+      });
+
+      if(won){
+
+        setTimeout(() => {
+
+          finishGame();
+
+        },700);
+
+      }
+
+    }
+
+    // FINAL
+
+    function finishGame(){
+
+      puzzleScreen.classList.add("hidden");
+
+      finalScreen.classList.remove("hidden");
+
+      launchConfetti();
+
+    }
+
+    // CONFETE
+
+    function launchConfetti(){
+
+      const canvas =
+      document.getElementById("confetti");
+
+      const ctx =
+      canvas.getContext("2d");
+
+      canvas.width =
+      window.innerWidth;
+
+      canvas.height =
+      window.innerHeight;
+
+      const confetti = [];
+
+      const colors = [
+        "#ff69b4",
+        "#ffffff",
+        "#ffc0cb",
+        "#ffd6e7",
+        "#ff9ecf"
+      ];
+
+      for(let i = 0; i < 200; i++){
+
+        confetti.push({
+
+          x:Math.random() * canvas.width,
+
+          y:Math.random() * canvas.height
+          - canvas.height,
+
+          size:Math.random() * 7 + 4,
+
+          speed:Math.random() * 4 + 2,
+
+          color:
+          colors[
+            Math.floor(
+              Math.random() *
+              colors.length
+            )
+          ],
+
+          rotation:
+          Math.random() * 360
+
+        });
+
+      }
+
+      let time = 0;
+
+      function animate(){
+
+        ctx.clearRect(
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+        confetti.forEach(piece => {
+
+          piece.y += piece.speed;
+
+          piece.rotation += 5;
+
+          ctx.save();
+
+          ctx.translate(
+            piece.x,
+            piece.y
+          );
+
+          ctx.rotate(
+            piece.rotation *
+            Math.PI / 180
+          );
+
+          ctx.fillStyle =
+          piece.color;
+
+          ctx.fillRect(
+            -piece.size / 2,
+            -piece.size / 2,
+            piece.size,
+            piece.size * 1.6
+          );
+
+          ctx.restore();
+
+        });
+
+        time++;
+
+        if(time < 240){
+
+          requestAnimationFrame(
+            animate
+          );
+
+        }
+
+      }
+
+      animate();
+
+    }
+
+  </script>
+
+</body>
+</html>
